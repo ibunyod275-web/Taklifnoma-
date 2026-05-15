@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoxrux & Sevinch | Nikoh To'yi</title>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --white: #ffffff;
+            --dark-green: #0b3d2e; /* To'q zumrad rang */
+            --light-gold: #f4e4bc;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Times New Roman', serif;
+            background-color: var(--white);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* 1-Sahifa: Hashamatli Konvert */
+        .page-1 {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--dark-green) 0%, #052119 100%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            position: relative; color: white; text-align: center;
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        .top-nav {
+            position: absolute; top: 20px; width: 90%;
+            display: flex; justify-content: space-between; align-items: center; z-index: 20;
+        }
+
+        .music-toggle {
+            background: var(--light-gold); border-radius: 50%; width: 45px; height: 45px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 20px; color: var(--dark-green);
+        }
+
+        .envelope-lines {
+            position: absolute; width: 100%; height: 100%;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            clip-path: polygon(0 0, 50% 45%, 100% 0, 100% 100%, 50% 55%, 0 100%);
+        }
+
+        .seal {
+            width: 130px; height: 130px;
+            background: radial-gradient(circle, #f7e0a1, #b38b4d);
+            border-radius: 50%; border: 3px solid var(--gold);
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; z-index: 10;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            animation: breathe 2s infinite ease-in-out;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* 2-Sahifa: To'y ma'lumotlari */
+        .page-2 {
+            display: none; background: #fffcf7; text-align: center; color: var(--dark-green);
+            transform: scale(0.8); opacity: 0;
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        .page-2.active { display: block; transform: scale(1); opacity: 1; }
+
+        .ornament-box {
+            background-color: var(--dark-green); color: var(--light-gold);
+            padding: 60px 20px; border-radius: 0 0 40% 40%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .cursive-title { font-family: 'Brush Script MT', cursive; font-size: 55px; margin: 10px 0; }
+
+        .res-img {
+            width: 80%; max-width: 400px; border-radius: 20px; margin: 30px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1); border: 12px solid white;
+        }
+
+        .story-text {
+            padding: 30px 40px; font-size: 17px; line-height: 1.8;
+            color: #333; font-style: italic;
+        }
+
+        .calendar { margin: 40px auto; width: 90%; max-width: 350px; }
+        .heart-day { 
+            background: var(--gold); color: white; border-radius: 50%; 
+            padding: 8px 12px; font-weight: bold; position: relative;
+        }
+
+        .btn-map {
+            display: inline-block; width: 80%; max-width: 280px;
+            margin: 20px auto; padding: 15px;
+            background: var(--dark-green); color: var(--light-gold);
+            text-decoration: none; border-radius: 40px;
+            font-weight: bold; transition: 0.3s;
+        }
+
+        .timer-container {
+            display: flex; justify-content: center; gap: 15px; padding: 40px 0;
+            background: #fdfaf3;
+        }
+        .timer-box { font-size: 30px; font-weight: bold; color: var(--dark-green); }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://www.mboxdrive.com/Ed%20Sheeran%20-%20Perfect%20(Instrumental).mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="page1" class="page-1">
+        <div class="top-nav">
+            <div class="music-toggle" onclick="toggleMusic()" id="mBtn">🔇</div>
+            <div class="lang-btn" onclick="switchLang()"><span id="langLabel">RU</span></div>
+        </div>
+        <div class="envelope-lines"></div>
+        <p style="letter-spacing: 7px; font-size: 18px;" id="txtSizni">SIZNI</p>
+        <h2 style="margin: 10px 0; font-weight: normal;" id="txtTitle">Hayotimizdagi eng baxtli kun -</h2>
+        <div class="cursive-title" style="color: var(--gold);" id="txtTaklif">Nikoh toʻyimizga taklif etamiz</div>
+
+        <div class="seal" onclick="openInvitation()">
+            <div style="text-align: center; color: #4a3710;">
+                <span style="font-weight: bold; display: block;">TAKLIFNOMANI </span>
+                <small id="txtOpen">OCHISH</small>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px;">
+            <p style="font-style: italic; opacity: 0.8;" id="txtLove">muhabbat ila,</p>
+            <p style="font-weight: bold; letter-spacing: 4px; font-size: 22px;">SHOXRUX & SEVINCH</p>
+        </div>
+    </div>
+
+    <div id="page2" class="page-2">
+        <div class="ornament-box">
+            <div class="cursive-title">Shoxrux & Sevinch</div>
+            <p style="font-size: 18px; letter-spacing: 2px;" id="txtWelcome">Xush Kelibsiz!</p>
+            <h2 style="font-size: 42px; margin: 10px 0;">20 . 05 . 2026</h2>
+        </div>
+
+        <img src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=800" class="res-img">
+
+        <div id="mainStory" class="story-text">
+            Bismillahir Rohmanir Rohim...<br><br>
+            Allohning irodasi bilan bog'lanayotgan bu ikki qalbning rishtasi abadiy bo'lsin. 
+            Quvonchli onlarda, baxtli daqiqalarda biz bilan birga bo'lishingizdan mamnunmiz.<br><br>
+            <b>Shoxrux va Sevinch</b>ning visol oqshomiga barcha yaqinlarimizni, aziz mehmonlarimizni lutfan chorlab qolamiz.
+        </div>
+
+        <div class="calendar">
+            <h3 class="cursive-title" style="color: var(--dark-green); font-size: 35px;" id="txtMonth">May, 2026</h3>
+            <table style="width: 100%; text-align: center; font-size: 18px;">
+                <tr style="color: #999;" id="txtWeekDays">
+                    <td>DU</td><td>SE</td><td>CH</td><td>PA</td><td>JU</td><td>SH</td><td>YA</td>
+                </tr>
+                <tr><td>18</td><td>19</td><td><span class="heart-day">20</span></td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+            </table>
+        </div>
+
+        <div style="margin-bottom: 50px;">
+            <h2 class="cursive-title" id="txtVenue">Tantanalar Majmuasi</h2>
+            <p style="font-size: 22px; margin: 5px 0;"><b>"Fayz" Toʻyxonasi</b></p>
+            <p id="txtCity">Qarshi shahri, Pargʻuza </p>
+            <a href="https://maps.app.goo.gl/YCPYkh5z2nf6hnHX6" class="btn-map">📍 Manzilni xaritada ko'rish</a>
+        </div>
+
+        <div class="timer-container">
+            <div style="text-align: center;">
+                <h3 id="txtTimerTitle" style="margin-bottom: 15px;">TO'YGACHA QOLDI:</h3>
+                <div style="display: flex; gap: 20px; justify-content: center;">
+                    <div><div class="timer-box" id="days">00</div><small id="lblD">Kun</small></div>
+                    <div><div class="timer-box" id="hours">00</div><small id="lblH">Soat</small></div>
+                    <div><div class="timer-box" id="min">00</div><small id="lblM">Daq</small></div>
+                    <div><div class="timer-box" id="sec">00</div><small id="lblS">Son</small></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        const mBtn = document.getElementById('mBtn');
+        let currentLang = 'UZ';
+
+        function toggleMusic() {
+            if (music.paused) { music.play(); mBtn.innerHTML = '🔊'; }
+            else { music.pause(); mBtn.innerHTML = '🔇'; }
+        }
+
+        function switchLang() {
+            currentLang = (currentLang === 'UZ') ? 'RU' : 'UZ';
+            document.getElementById('langLabel').innerHTML = (currentLang === 'UZ') ? 'RU' : 'UZ';
+            
+            const texts = {
+                RU: {
+                    sizni: "ВАС", title: "На торжественный вечер -", taklif: "Свадебное приглашение", open: "ОТКРЫТЬ", love: "с любовью,", welcome: "Добро пожаловать!",
+                    story: "Во имя Аллаха Милостивого и Милосердного...<br><br>Пусть союз двух сердец, созданный по воле Всевышнего, будет вечным. Мы рады видеть вас в наши самые счастливые моменты.<br><br>Приглашаем всех родных и близких на вечер бракосочетания <b>Шохруха и Севинч</b>.",
+                    month: "Май, 2026", week: "<td>ПН</td><td>ВТ</td><td>СР</td><td>ЧТ</td><td>ПТ</td><td>СБ</td><td>ВС</td>",
+                    venue: "Место проведения", city: "город Карши", timer: "ДО СВАДЬБЫ ОСТАЛОСЬ:", d: "Дн", h: "Час", m: "Мин", s: "Сек"
+                },
+                UZ: {
+                    sizni: "SIZNI", title: "Hayotimizdagi eng baxtli kun -", taklif: "Nikoh to'yimizga", open: "OCHISH", love: "muhabbat ila,", welcome: "Xush Kelibsiz!",
+                    story: "Bismillahir Rohmanir Rohim...<br><br>Allohning irodasi bilan bog'lanayotgan bu ikki qalbning rishtasi abadiy bo'lsin. Quvonchli onlarda biz bilan birga bo'lishingizdan mamnunmiz.<br><br><b>Shoxrux va Sevinch</b>ning visol oqshomiga barcha mehmonlarimizni lutfan chorlab qolamiz.",
+                    month: "May, 2026", week: "<td>DU</td><td>SE</td><td>CH</td><td>PA</td><td>JU</td><td>SH</td><td>YA</td>",
+                    venue: "Tantanalar Majmuasi", city: "Qarshi shahri", timer: "TO'YGACHA QOLDI:", d: "Kun", h: "Soat", m: "Daq", s: "Son"
+                }
+            };
+
+            const t = texts[currentLang];
+            document.getElementById('txtSizni').innerText = t.sizni;
+            document.getElementById('txtTitle').innerText = t.title;
+            document.getElementById('txtTaklif').innerText = t.taklif;
+            document.getElementById('txtOpen').innerText = t.open;
+            document.getElementById('txtLove').innerText = t.love;
+            document.getElementById('txtWelcome').innerText = t.welcome;
+            document.getElementById('mainStory').innerHTML = t.story;
+            document.getElementById('txtMonth').innerText = t.month;
+            document.getElementById('txtWeekDays').innerHTML = t.week;
+            document.getElementById('txtVenue').innerText = t.venue;
+            document.getElementById('txtCity').innerText = t.city;
+            document.getElementById('txtTimerTitle').innerText = t.timer;
+            document.getElementById('lblD').innerText = t.d; document.getElementById('lblH').innerText = t.h;
+            document.getElementById('lblM').innerText = t.m; document.getElementById('lblS').innerText = t.s;
+        }
+
+        function openInvitation() {
+            music.volume = 0.5;
+            music.play().then(() => { mBtn.innerHTML = '🔊'; }).catch(() => {});
+            document.getElementById('page1').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('page1').style.display = 'none';
+                const p2 = document.getElementById('page2');
+                p2.style.display = 'block';
+                setTimeout(() => p2.classList.add('active'), 50);
+                startTimer();
+            }, 800);
+        }
+
+        function startTimer() {
+            const weddingDate = new Date("May 20, 2026 18:00:00").getTime();
+            setInterval(function() {
+                const now = new Date().getTime();
+                const diff = weddingDate - now;
+                if (diff < 0) return;
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((diff % (1000 * 60)) / 1000);
+                document.getElementById("days").innerHTML = d < 10 ? '0' + d : d;
+                document.getElementById("hours").innerHTML = h < 10 ? '0' + h : h;
+                document.getElementById("min").innerHTML = m < 10 ? '0' + m : m;
+                document.getElementById("sec").innerHTML = s < 10 ? '0' + s : s;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
